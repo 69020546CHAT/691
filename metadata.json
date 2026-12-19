@@ -1,0 +1,6 @@
+{
+  "name": "PawBite",
+  "description": "ระบบบริหารจัดการอาหารสุนัข พร้อมตารางมื้ออาหาร คำนวณปริมาณ คลังอาหาร และระบบป้องกันความผิดพลาด",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

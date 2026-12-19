@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --radius-sm: 3.777px;
+  --radius-DEFAULT: 9.889px;
+  --radius-md: 12.224px;
+  --radius-lg: 19.776px;
+  --radius-xl: 25.888px;
+
+  --spacing-gutter-xs: 6.111px;
+  --spacing-gutter-sm: 9.889px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 25.888px;
+  --spacing-gutter-xl: 41.888px;
+  --spacing-section: 67.777px;
+  --spacing-page-margin: 25.888px;
+
+  --font-display: "IBM Plex Sans Thai", sans-serif;
+  --font-headline: "IBM Plex Sans Thai", sans-serif;
+  --font-title: "IBM Plex Sans Thai", sans-serif;
+  --font-body: "IBM Plex Sans Thai", sans-serif;
+  --font-label: "IBM Plex Sans Thai", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --transition-duration-state: 124ms;
+  --transition-duration-surface: 262ms;
+  --ease-state: ease-out;
+  --ease-surface: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+  html,
+  body {
+    @apply bg-white text-neutral-900 font-body;
+  }
+
+  button,
+  a,
+  select,
+  input {
+    font-family: inherit;
+  }
+}
+
+/* Wireframe range slider using standard Tailwind color classes */
+input[type="range"].paw-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  outline: none;
+  @apply bg-white border border-neutral-900;
+}
+
+input[type="range"].paw-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: transform 124ms ease-out;
+  @apply bg-white border border-neutral-900;
+}
+
+input[type="range"].paw-range::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+}
+
+input[type="range"].paw-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  cursor: pointer;
+  @apply bg-white border border-neutral-900;
+}

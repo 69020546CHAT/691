@@ -1,0 +1,320 @@
+<!DOCTYPE html><html lang="th"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>คลังอาหารและวันหมดอายุ — PawBite</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f693c2c9da94898b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#171717',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#262626',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#404040',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E5E5E5',
+        'on-secondary-container': '#171717',
+        'tertiary': '#525252',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#EBEBEB',
+        'on-tertiary-container': '#171717',
+        'error': '#171717',
+        'on-error': '#FFFFFF',
+        'error-container': '#E5E5E5',
+        'on-error-container': '#171717',
+        'background': '#FAFAFA',
+        'on-background': '#171717',
+        'surface': '#FAFAFA',
+        'surface-dim': '#D4D4D4',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F5F5F5',
+        'surface-container': '#EFEFEF',
+        'surface-container-high': '#E5E5E5',
+        'surface-container-highest': '#DCDCDC',
+        'on-surface': '#171717',
+        'surface-variant': '#E5E5E5',
+        'on-surface-variant': '#404040',
+        'outline': '#6B6B6B',
+        'outline-variant': '#C4C4C4',
+        'inverse-surface': '#171717',
+        'inverse-on-surface': '#F5F5F5',
+        'inverse-primary': '#E5E5E5',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '3.777px',
+        'DEFAULT': '9.889px',
+        'md': '12.224px',
+        'lg': '19.776px',
+        'xl': '25.888px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '6.111px',
+        'gutter-sm': '9.889px',
+        'gutter-md': '16px',
+        'gutter-lg': '25.888px',
+        'gutter-xl': '41.888px',
+        'section': '67.777px',
+        'page-margin': '25.888px',
+      },
+      fontFamily: {
+        'display': ['"IBM Plex Sans Thai"', 'sans-serif'],
+        'headline': ['"IBM Plex Sans Thai"', 'sans-serif'],
+        'title': ['"IBM Plex Sans Thai"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Thai"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Thai"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['41.888px', { lineHeight: '51.776px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['25.888px', { lineHeight: '35.776px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['25.888px', { lineHeight: '35.776px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22.112px', { lineHeight: '30.558px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['19.776px', { lineHeight: '27.330px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '25.888px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['19.776px', { lineHeight: '27.330px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '25.888px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13.666px', { lineHeight: '22.112px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13.666px', { lineHeight: '18.886px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12.224px', { lineHeight: '16.893px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12.224px', { lineHeight: '16.893px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['25.888px', { lineHeight: '35.776px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['13.666px', { lineHeight: '18.886px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '123.607ms',
+        'surface-enter': '261.803ms',
+        'surface-exit': '161.803ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=IBM+Plex+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Shared App Shell Header -->
+  <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-md flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <a href="../daily-feeding-dashboard/DailyFeedingDashboard.html" class="flex items-center gap-gutter-sm text-primary">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">pets</span>
+          <div>
+            <span class="font-headline text-title-lg text-on-surface block" data-design-text-token="title-lg">PawBite</span>
+            <span class="font-body text-label-md text-on-surface-variant block" data-design-text-token="label-md">ระบบบริหารจัดการอาหารสุนัข</span>
+          </div>
+        </a>
+      </div>
+
+      <nav aria-label="เมนูหลัก" class="flex items-center gap-gutter-xs overflow-x-auto pb-gutter-xs md:pb-0">
+        <a href="../daily-feeding-dashboard/DailyFeedingDashboard.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">today</span>
+          <span data-design-text-token="label-lg">หน้าหลัก</span>
+        </a>
+        <a href="../portion-calculator/PortionCalculator.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">calculate</span>
+          <span data-design-text-token="label-lg">คำนวณปริมาณ</span>
+        </a>
+        <a href="../pantry-inventory/PantryInventory.html" aria-current="page" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-lg whitespace-nowrap shrink-0">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">inventory_2</span>
+          <span data-design-text-token="label-lg">คลังอาหาร</span>
+        </a>
+        <a href="../dog-profiles/DogProfiles.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">badge</span>
+          <span data-design-text-token="label-lg">โปรไฟล์สุนัข</span>
+        </a>
+        <a href="../feeding-history/FeedingHistory.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">monitoring</span>
+          <span data-design-text-token="label-lg">ประวัติการกิน</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+    <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+      <div>
+        <p class="font-label text-label-md text-primary mb-gutter-xs" data-design-text-token="label-md">ติดตามความสดใหม่ · ล็อคอาหารหมดอายุอัตโนมัติ</p>
+        <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">คลังอาหารและวันหมดอายุ</h1>
+      </div>
+      <button type="button" class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-lg py-gutter-sm rounded-full font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change shrink-0">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">add_box</span>
+        <span data-design-text-token="label-lg">เพิ่มถุงอาหารใหม่</span>
+      </button>
+    </section>
+
+    <!-- Golden Ratio 5:3 Split -->
+    <div class="grid grid-cols-1 lg:grid-cols-[1.618034fr_1fr] gap-gutter-lg items-start">
+
+      <!-- Left Stage (5/8): Rule of Thirds Featured Bag + Food Stock Cards -->
+      <section class="flex flex-col gap-gutter-md">
+
+        <!-- Rule of Thirds (จุดตัด 9 ช่อง) Featured Active Stock Card -->
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden grid grid-cols-1 sm:grid-cols-3">
+          <div class="sm:col-span-1 bg-surface-container-low">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDOvc3vVMU9DXFSC35hw8SQh6-nnctGqj7dvbytxY3AMZPJ5s0FSPH_kzLb5wOA50MJUoBfQ1saRPj0RULPiG3mwq2ugPt0P1ea_IR9XX-_XsoSC458p6UaHyFTE6gmOR7q-Zb2takqUCR-h0sx9K4vndZuq5H2pv8zQU0ZYdypWms-ecb-rVPiMZW2SHvVOx3nv2lUNkJc4qrLCrN--HKyoQES61so5IbOaf14Lch9x505qCnR" alt="อาหารเม็ดแซลมอนและข้าวกล้อง" class="w-full h-44 sm:h-full object-cover grayscale" data-stitch-original-src="12c16f3418c89784===../../images/dog_food_bowl.jpg">
+          </div>
+          <div class="sm:col-span-2 p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-wrap items-start justify-between gap-gutter-sm">
+              <div>
+                <div class="flex flex-wrap items-center gap-gutter-xs mb-gutter-xs">
+                  <span class="font-label text-label-md bg-primary text-on-primary px-gutter-sm py-gutter-xs rounded-full" data-design-text-token="label-md">จุดตัดซ้ายบน 41% (A+)</span>
+                </div>
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">คลังอาหารหลักวันนี้</h2>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">ถุงทอง · แซลมอนและข้าวกล้อง (เปิดใช้แล้ว)</p>
+              </div>
+              <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">คงเหลือ 60%</span>
+            </div>
+            <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">เพียงพอสำหรับอีก 19 วัน</span>
+              <span class="font-label text-label-md bg-secondary-container text-on-secondary-container px-gutter-sm py-gutter-xs rounded-full" data-design-text-token="label-md">ปลอดภัย · ไม่หมดอายุ</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Poka-Yoke Replacement: QR/Barcode + Date Picker (No manual code/date typing) -->
+        <article class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" class="inline-flex items-center gap-gutter-xs bg-primary text-on-primary px-gutter-md py-gutter-sm rounded-full font-label text-label-md hover:bg-primary-container">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">qr_code_scanner</span>
+              <span data-design-text-token="label-md">สแกน QR / Barcode ถุงอาหาร</span>
+            </button>
+            <div class="flex items-center gap-gutter-xs">
+              <label for="expiry-picker" class="font-label text-label-md text-on-surface-variant">วันหมดอายุ:</label>
+              <input id="expiry-picker" type="date" value="2027-08-18" class="rounded border-outline-variant bg-surface-container-lowest font-mono text-mono-md text-on-surface py-gutter-xs px-gutter-sm">
+            </div>
+          </div>
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Replacement: งดพิมพ์รหัส/วันที่เอง</span>
+        </article>
+
+        <!-- Item 1: Fresh & Active -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">อาหารเม็ดแซลมอนและข้าวกล้อง (ถุง 7 กก.)</h2>
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-md">คงเหลือ 4.2 กก.</span>
+              </span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">สำหรับ: ถุงทอง · หมดอายุ 18 ส.ค. 2027 (อีก 251 วัน)</p>
+          </div>
+          <span class="font-mono text-mono-md text-primary tabular-nums shrink-0" data-design-text-token="mono-md">ใช้ได้ 19 วัน</span>
+        </article>
+
+        <!-- Item 2: Low Stock / Near Expiry Warning -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-tertiary rounded-md p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">เนื้อแกะไฮโปอัลเลอร์เจนิก (ถุง 2 กก.)</h2>
+              <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-md">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">schedule</span>
+                <span data-design-text-token="label-md">ใกล้หมด · เหลือ 390 ก.</span>
+              </span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">สำหรับ: โกโก้ (ปลอดไก่) · หมดอายุ 14 ม.ค. 2027</p>
+          </div>
+          <button type="button" class="inline-flex items-center justify-center gap-gutter-xs bg-tertiary text-on-tertiary px-gutter-md py-gutter-sm rounded-full font-label text-label-lg shrink-0">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">shopping_cart</span>
+            <span data-design-text-token="label-lg">จดสั่งซื้อ</span>
+          </button>
+        </article>
+
+        <!-- Item 3: Poka-Yoke Expired Lock -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-error rounded-md p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <h2 class="font-title text-title-lg text-error" data-design-text-token="title-lg">อาหารเปียกสูตรทูน่าในน้ำแร่ (ซอง 85 ก.)</h2>
+              <span class="font-label text-label-md bg-secondary-container text-on-secondary-container px-gutter-sm py-gutter-xs rounded-full" data-design-text-token="label-md">จุดตัดซ้ายล่าง 25%</span>
+              <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-md">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">block</span>
+                <span data-design-text-token="label-md">หมดอายุแล้ว 2 วัน</span>
+              </span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">ระบบ Poka-Yoke ล็อคไม่ให้นำไปจัดมื้ออาหารเพื่อป้องกันอาการท้องเสีย</p>
+          </div>
+          <button type="button" disabled class="inline-flex items-center justify-center gap-gutter-xs bg-surface-container-highest text-on-surface-variant px-gutter-md py-gutter-sm rounded-full font-label text-label-lg cursor-not-allowed border border-outline-variant shrink-0">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">lock</span>
+            <span data-design-text-token="label-lg">ห้ามใช้งาน</span>
+          </button>
+        </article>
+
+      </section>
+
+      <!-- Right Rail (3/8): Rule of Thirds Alert Summary -->
+      <aside class="flex flex-col gap-gutter-lg">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">สรุปความพร้อมคลังอาหาร</h2>
+            <span class="font-label text-label-md bg-secondary-container text-on-secondary-container px-gutter-sm py-gutter-xs rounded-full" data-design-text-token="label-md">จุดตัดขวาบน 20%</span>
+          </div>
+          <!-- Rule of Thirds 3-Column Anchor -->
+          <div class="grid grid-cols-3 gap-gutter-sm text-center">
+            <div class="bg-secondary-container text-on-secondary-container rounded p-gutter-sm">
+              <span class="font-mono text-mono-lg block tabular-nums" data-design-text-token="mono-lg">4</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">พร้อมใช้</span>
+            </div>
+            <div class="bg-tertiary-container text-on-tertiary-container rounded p-gutter-sm">
+              <span class="font-mono text-mono-lg block tabular-nums" data-design-text-token="mono-lg">1</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">ใกล้หมด</span>
+            </div>
+            <div class="bg-error-container text-on-error-container rounded p-gutter-sm">
+              <span class="font-mono text-mono-lg block tabular-nums" data-design-text-token="mono-lg">1</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">หมดอายุ</span>
+            </div>
+          </div>
+
+          <div class="pt-gutter-sm border-t border-outline-variant flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+              <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">คำแนะนำการจัดเก็บ</p>
+              <span class="font-label text-label-md bg-surface-container-low text-on-surface-variant border border-outline-variant px-gutter-sm py-gutter-xs rounded-full" data-design-text-token="label-md">จุดตัดขวาล่าง 14% (C-)</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">ปิดปากถุงอาหารเม็ดให้สนิทหลังตัก และเก็บในภาชนะทึบแสงเพื่อรักษาความกรอบและวิตามิน</p>
+          </div>
+        </article>
+
+        <!-- Poka-Yoke FIFO Guardrail -->
+        <div role="alert" data-component-id="alert-info" data-component-type="alert" data-component-variant="success" class="flex items-start gap-gutter-md bg-secondary-container text-on-secondary-container border border-primary rounded-md p-gutter-md">
+          <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">verified_user</span>
+          <div>
+            <p class="font-title text-title-md" data-design-text-token="title-md">ระบบ Poka-Yoke ป้องกันอาหารหมดอายุ</p>
+            <p class="font-body text-body-sm" data-design-text-token="body-sm">ซองอาหารที่เลยวันหมดอายุจะถูกล็อคอัตโนมัติ ไม่สามารถเลือกใส่ในตารางมื้ออาหารได้</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="bg-surface-container-low border-t border-outline-variant py-gutter-md mt-auto">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-on-surface-variant font-body text-body-sm">
+      <span data-design-text-token="body-sm">PawBite · ดูแลสุนัข 3 ตัว (ถุงทอง, โกโก้, บราวนี่)</span>
+      <span data-design-text-token="body-sm">Golden Ratio 61.803% : 38.197% (1.618034:1) · ระยะห่าง 6.111–67.777px · ฟอนต์ 12.224–41.888px · จุดตัด 9 ช่อง · Poka-Yoke 6 ระดับ</span>
+    </div>
+  </footer>
+
+
+
+</body></html>

@@ -1,0 +1,456 @@
+<!DOCTYPE html><html lang="th"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>หน้าหลักและตารางมื้ออาหาร — PawBite</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f693c2c9da94898b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#171717',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#262626',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#404040',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E5E5E5',
+        'on-secondary-container': '#171717',
+        'tertiary': '#525252',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#EBEBEB',
+        'on-tertiary-container': '#171717',
+        'error': '#171717',
+        'on-error': '#FFFFFF',
+        'error-container': '#E5E5E5',
+        'on-error-container': '#171717',
+        'background': '#FAFAFA',
+        'on-background': '#171717',
+        'surface': '#FAFAFA',
+        'surface-dim': '#D4D4D4',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F5F5F5',
+        'surface-container': '#EFEFEF',
+        'surface-container-high': '#E5E5E5',
+        'surface-container-highest': '#DCDCDC',
+        'on-surface': '#171717',
+        'surface-variant': '#E5E5E5',
+        'on-surface-variant': '#404040',
+        'outline': '#6B6B6B',
+        'outline-variant': '#C4C4C4',
+        'inverse-surface': '#171717',
+        'inverse-on-surface': '#F5F5F5',
+        'inverse-primary': '#E5E5E5',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '3.777px',
+        'DEFAULT': '9.889px',
+        'md': '12.224px',
+        'lg': '19.776px',
+        'xl': '25.888px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '6.111px',
+        'gutter-sm': '9.889px',
+        'gutter-md': '16px',
+        'gutter-lg': '25.888px',
+        'gutter-xl': '41.888px',
+        'section': '67.777px',
+        'page-margin': '25.888px',
+      },
+      fontFamily: {
+        'display': ['"IBM Plex Sans Thai"', 'sans-serif'],
+        'headline': ['"IBM Plex Sans Thai"', 'sans-serif'],
+        'title': ['"IBM Plex Sans Thai"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Thai"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Thai"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['41.888px', { lineHeight: '51.776px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['25.888px', { lineHeight: '35.776px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['25.888px', { lineHeight: '35.776px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22.112px', { lineHeight: '30.558px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['19.776px', { lineHeight: '27.330px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '25.888px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['19.776px', { lineHeight: '27.330px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '25.888px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13.666px', { lineHeight: '22.112px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13.666px', { lineHeight: '18.886px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12.224px', { lineHeight: '16.893px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12.224px', { lineHeight: '16.893px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['25.888px', { lineHeight: '35.776px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['13.666px', { lineHeight: '18.886px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '123.607ms',
+        'surface-enter': '261.803ms',
+        'surface-exit': '161.803ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=IBM+Plex+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Shared App Shell Header -->
+  <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-md flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <a href="../daily-feeding-dashboard/DailyFeedingDashboard.html" class="flex items-center gap-gutter-sm text-primary">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">pets</span>
+          <div>
+            <span class="font-headline text-title-lg text-on-surface block" data-design-text-token="title-lg">PawBite</span>
+            <span class="font-body text-label-md text-on-surface-variant block" data-design-text-token="label-md">ระบบบริหารจัดการอาหารสุนัข</span>
+          </div>
+        </a>
+        <div class="flex items-center gap-gutter-xs bg-secondary-container text-on-secondary-container px-gutter-sm py-gutter-xs rounded-full md:hidden">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified_user</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">ปลอดภัย</span>
+        </div>
+      </div>
+
+      <nav aria-label="เมนูหลัก" class="flex items-center gap-gutter-xs overflow-x-auto pb-gutter-xs md:pb-0">
+        <a href="../daily-feeding-dashboard/DailyFeedingDashboard.html" aria-current="page" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-lg whitespace-nowrap shrink-0">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">today</span>
+          <span data-design-text-token="label-lg">หน้าหลัก</span>
+        </a>
+        <a href="../portion-calculator/PortionCalculator.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">calculate</span>
+          <span data-design-text-token="label-lg">คำนวณปริมาณ</span>
+        </a>
+        <a href="../pantry-inventory/PantryInventory.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">inventory_2</span>
+          <span data-design-text-token="label-lg">คลังอาหาร</span>
+        </a>
+        <a href="../dog-profiles/DogProfiles.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">badge</span>
+          <span data-design-text-token="label-lg">โปรไฟล์สุนัข</span>
+        </a>
+        <a href="../feeding-history/FeedingHistory.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">monitoring</span>
+          <span data-design-text-token="label-lg">ประวัติการกิน</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+    <!-- Page Title + Dog Switcher -->
+    <section class="flex flex-col md:flex-row md:items-end md:justify-between gap-gutter-md">
+      <div>
+        <p class="font-label text-label-md text-primary mb-gutter-xs" data-design-text-token="label-md">วันพฤหัสบดีที่ 10 ธันวาคม · บ้านคุณสมชาย</p>
+        <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">ตารางมื้ออาหารวันนี้</h1>
+      </div>
+
+      <!-- Dog Switcher Pills -->
+      <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="เลือกสุนัข">
+        <button type="button" onclick="selectDog(&#39;thungthong&#39;)" id="tab-thungthong" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">ถุงทอง (ชิบะ)</span>
+        </button>
+        <button type="button" onclick="selectDog(&#39;cocoa&#39;)" id="tab-cocoa" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">โกโก้ (พุดเดิ้ล)</span>
+        </button>
+        <button type="button" onclick="selectDog(&#39;brownie&#39;)" id="tab-brownie" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">บราวนี่ (บีเกิล)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Golden Ratio 5:3 (62.5% : 37.5% ≈ 1.618:1) Split Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-[1.618034fr_1fr] gap-gutter-lg items-start">
+
+      <!-- Left Main Stage (5/8 ≈ 61.8%) -->
+      <div class="flex flex-col gap-gutter-lg">
+
+        <!-- Rule of Thirds (จุดตัด 9 ช่อง) Hero Card -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden grid grid-cols-1 md:grid-cols-3">
+          <!-- Left 1/3 vertical column: Dog Portrait -->
+          <div class="md:col-span-1 relative bg-surface-container-low">
+            <img id="hero-dog-img" src="https://lh3.googleusercontent.com/aida/ALJJyrCZjUZxjcbZjdv5DvDUt1R4wbQMxmnzAuos1t6VzN3EqLM3_6Ma0XbMwV4v3Djug8pJZTlw8el6Fj-oSCdk4YK2MAEx4e2KS-YVUjGGIoJ5cNBtoonlESGoQJdF1lrTQ2JsbkuVsugEFegnJ6WrqVldpFTj2J8FBKtskp3kwdFAO_F_qBn9zsd1MQCBGgjo43nMrulw0M9V9Fygb0BkGISovolQgKyViuKzq94nfgdURbs" alt="ถุงทอง สุนัขพันธุ์ชิบะอินุ" class="w-full h-56 md:h-full object-cover grayscale" data-stitch-original-src="1f19b9600eb430bf===../../images/dog_shiba.jpg">
+          </div>
+
+          <!-- Right 2/3 area: Upper & Lower Thirds Focal Anchors -->
+          <div class="md:col-span-2 p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <!-- Upper-Right Intersection: Identity & Calorie Goal -->
+            <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+              <div>
+                <div class="flex items-center gap-gutter-sm mb-gutter-xs">
+                  <h2 id="hero-dog-name" class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">ถุงทอง</h2>
+                  <span id="hero-dog-badge" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified</span>
+                    <span data-design-text-token="label-md">สุขภาพปกติ</span>
+                  </span>
+                  <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md" data-design-text-token="label-md">จุดตัดซ้ายบน 41% (A+)</span>
+                </div>
+                <p id="hero-dog-meta" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">ชิบะอินุ · อายุ 3 ปี · น้ำหนัก 9.5 กก.</p>
+              </div>
+              <div class="text-left md:text-right">
+                <span class="font-label text-label-md text-on-surface-variant block" data-design-text-token="label-md">เป้าหมายพลังงานวันนี้</span>
+                <span id="hero-dog-kcal" class="font-mono text-mono-lg text-primary tabular-nums" data-design-text-token="mono-lg">540 kcal</span>
+              </div>
+            </div>
+
+            <!-- Lower-Right Intersection: Primary Meal Status & Quick Action -->
+            <div class="pt-gutter-md border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+              <div>
+                <span class="font-label text-label-md text-on-surface-variant block" data-design-text-token="label-md">สูตรอาหารหลักที่ใช้งาน</span>
+                <span id="hero-dog-formula" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">แซลมอนและข้าวกล้อง (220 กรัม/วัน)</span>
+              </div>
+              <a href="../portion-calculator/PortionCalculator.html" class="inline-flex items-center gap-gutter-sm bg-secondary-container text-on-secondary-container px-gutter-md py-gutter-sm rounded-full font-label text-label-lg border border-outline-variant hover:bg-surface-variant transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">tune</span>
+                <span data-design-text-token="label-lg">ปรับสัดส่วน</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Today's Meal Checklist with Poka-Yoke Double-Feed Lock -->
+        <section class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">รายการมื้ออาหารประจำวัน</h2>
+            <span class="font-label text-label-md bg-secondary-container text-on-secondary-container px-gutter-sm py-gutter-xs rounded-full" data-design-text-token="label-md">จุดตัดซ้ายล่าง 25% · ล็อคกันให้ซ้ำ</span>
+          </div>
+
+          <!-- Morning Meal (Already Fed -> Poka-Yoke Locked) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex items-start gap-gutter-md">
+              <div class="w-gutter-xl h-gutter-xl rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">wb_sunny</span>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-gutter-sm mb-gutter-xs">
+                  <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">มื้อเช้า · 07:30 น.</h3>
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">lock</span>
+                    <span data-design-text-token="label-md">ให้แล้วโดย สมชาย</span>
+                  </span>
+                </div>
+                <p id="morning-meal-desc" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">อาหารเม็ดแซลมอน 110 กรัม + น้ำสะอาด 250 มล. (270 kcal)</p>
+              </div>
+            </div>
+
+            <button data-component-id="button-primary-disabled" data-component-type="button" data-component-variant="primary" type="button" disabled class="inline-flex items-center justify-center gap-gutter-sm bg-surface-container-highest text-on-surface-variant px-gutter-lg py-gutter-sm rounded-full font-label text-label-lg cursor-not-allowed border border-outline-variant shrink-0">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-lg">บันทึกแล้ว</span>
+            </button>
+          </article>
+
+          <!-- Evening Meal (Active -> Ready to Confirm) -->
+          <article id="evening-meal-card" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-primary rounded-md p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex items-start gap-gutter-md">
+              <div class="w-gutter-xl h-gutter-xl rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">nights_stay</span>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-gutter-sm mb-gutter-xs">
+                  <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">มื้อเย็น · 18:00 น.</h3>
+                  <span id="evening-status-badge" data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-md">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">schedule</span>
+                    <span data-design-text-token="label-md">รอให้อาหาร</span>
+                  </span>
+                </div>
+                <p id="evening-meal-desc" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">อาหารเม็ดแซลมอน 110 กรัม + ฟักทองนึ่ง 20 กรัม (270 kcal)</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <button id="btn-undo-evening" onclick="undoEveningMeal()" type="button" class="hidden inline-flex items-center justify-center gap-gutter-xs bg-surface-container-low text-on-surface px-gutter-md py-gutter-sm rounded-full font-label text-label-lg border border-outline-variant hover:bg-surface-variant">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">undo</span>
+                <span data-design-text-token="label-lg">เลิกทำ (Undo)</span>
+              </button>
+              <button id="btn-confirm-evening" onclick="confirmEveningMeal()" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-lg py-gutter-sm rounded-full font-label text-label-lg transition-colors duration-state-change hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-lg">ยืนยันให้มื้อเย็น</span>
+              </button>
+            </div>
+          </article>
+        </section>
+      </div>
+
+      <!-- Right Secondary Rail (3/8 ≈ 38.2%) -->
+      <aside class="flex flex-col gap-gutter-lg">
+
+        <!-- Daily Calorie Progress -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">พลังงานสะสมวันนี้</h2>
+            <span id="kcal-ratio-label" class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">270 / 540 kcal</span>
+          </div>
+
+          <div class="w-full h-3 bg-surface-container rounded-full overflow-hidden">
+            <div id="kcal-progress-bar" class="h-full bg-primary rounded-full transition-all duration-surface-enter" style="width: 50%;"></div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+            <div>
+              <span class="font-label text-label-md text-on-surface-variant block" data-design-text-token="label-md">ให้ไปแล้ว</span>
+              <span id="kcal-given-val" class="font-mono text-mono-lg text-on-surface tabular-nums" data-design-text-token="mono-lg">270</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">kcal</span>
+            </div>
+            <div>
+              <span class="font-label text-label-md text-on-surface-variant block" data-design-text-token="label-md">คงเหลือวันนี้</span>
+              <span id="kcal-left-val" class="font-mono text-mono-lg text-tertiary tabular-nums" data-design-text-token="mono-lg">270</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">kcal</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Poka-Yoke Guardrail Summary -->
+        <section class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">ระบบป้องกันความผิดพลาด</h2>
+            <span class="font-label text-label-md bg-surface-container-low text-on-surface-variant border border-outline-variant px-gutter-sm py-gutter-xs rounded-full" data-design-text-token="label-md">จุดตัดขวาล่าง 14% (C-)</span>
+          </div>
+
+          <div role="alert" data-component-id="alert-info" data-component-type="alert" data-component-variant="success" class="flex items-start gap-gutter-md bg-secondary-container text-on-secondary-container border border-primary rounded-md p-gutter-md">
+            <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">verified_user</span>
+            <div>
+              <p class="font-title text-title-md" data-design-text-token="title-md">ล็อคปุ่มมื้อเช้าแล้ว</p>
+              <p class="font-body text-body-sm" data-design-text-token="body-sm">ป้องกันคนในบ้านตักอาหารให้ซ้ำซ้อนโดยไม่ได้ตั้งใจ</p>
+            </div>
+          </div>
+
+          <div id="allergy-guard-box" role="alert" data-component-id="alert-warning" data-component-type="alert" data-component-variant="warning" class="flex items-start gap-gutter-md bg-tertiary-container text-on-tertiary-container border border-tertiary rounded-md p-gutter-md">
+            <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">inventory</span>
+            <div>
+              <p class="font-title text-title-md" data-design-text-token="title-md">สต็อกอาหารเปียกเหลือ 3 วัน</p>
+              <p class="font-body text-body-sm" data-design-text-token="body-sm">สูตรปลาทูน่าในน้ำแร่ใกล้หมด ควรเตรียมสั่งซื้อเพิ่ม</p>
+            </div>
+          </div>
+        </section>
+
+      </aside>
+    </div>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="bg-surface-container-low border-t border-outline-variant py-gutter-md mt-auto">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-on-surface-variant font-body text-body-sm">
+      <span data-design-text-token="body-sm">PawBite · ดูแลสุนัข 3 ตัว (ถุงทอง, โกโก้, บราวนี่)</span>
+      <span data-design-text-token="body-sm">Golden Ratio 61.803% : 38.197% (1.618034:1) · ระยะห่าง 6.111–67.777px · ฟอนต์ 12.224–41.888px · จุดตัด 9 ช่อง · Poka-Yoke 6 ระดับ</span>
+    </div>
+  </footer>
+
+  <script data-stitch-original-script="1f19b9600eb430bf===../../images/dog_shiba.jpg|||20cf5bc7cc70df75===../../images/dog_poodle.jpg|||1481d2b1775fbb25===../../images/dog_beagle.jpg">
+    const dogs = {
+      thungthong: {
+        name: 'ถุงทอง',
+        badge: 'สุขภาพปกติ',
+        meta: 'ชิบะอินุ · อายุ 3 ปี · น้ำหนัก 9.5 กก.',
+        kcal: '540 kcal',
+        formula: 'แซลมอนและข้าวกล้อง (220 กรัม/วัน)',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCZjUZxjcbZjdv5DvDUt1R4wbQMxmnzAuos1t6VzN3EqLM3_6Ma0XbMwV4v3Djug8pJZTlw8el6Fj-oSCdk4YK2MAEx4e2KS-YVUjGGIoJ5cNBtoonlESGoQJdF1lrTQ2JsbkuVsugEFegnJ6WrqVldpFTj2J8FBKtskp3kwdFAO_F_qBn9zsd1MQCBGgjo43nMrulw0M9V9Fygb0BkGISovolQgKyViuKzq94nfgdURbs',
+        morning: 'อาหารเม็ดแซลมอน 110 กรัม + น้ำสะอาด 250 มล. (270 kcal)',
+        evening: 'อาหารเม็ดแซลมอน 110 กรัม + ฟักทองนึ่ง 20 กรัม (270 kcal)',
+        given: 270,
+        total: 540
+      },
+      cocoa: {
+        name: 'โกโก้',
+        badge: 'แพ้โปรตีนไก่',
+        meta: 'ทอยพุดเดิ้ล · อายุ 2 ปี · น้ำหนัก 5.2 กก.',
+        kcal: '340 kcal',
+        formula: 'เนื้อแกะสูตรไฮโปอัลเลอร์เจนิก (130 กรัม/วัน)',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrAhbcqC23aXi37YVS6JPqIOlI9365q3DCdA-aSmo2xxheuUtP2McQ--LqTpq43nfAwOtLSVr9jcgntnHb5JKEB3g0xx2-877JJi41VIU3vTJCa3jM80YgZk4ukqPSYfjih8hAajCGw5YAgDzs3Rn0z3Ife6Wvn_7Hx8Wsad4K7XimZKHnfNOOonMz3sgrcCToSTNQjdb10ffSGyY9E38c7CI_R2AEmXysBDnpAYe0jLFjA',
+        morning: 'อาหารเม็ดเนื้อแกะ 65 กรัม + น้ำสะอาด 150 มล. (170 kcal)',
+        evening: 'อาหารเม็ดเนื้อแกะ 65 กรัม + แครอทนึ่ง 15 กรัม (170 kcal)',
+        given: 170,
+        total: 340
+      },
+      brownie: {
+        name: 'บราวนี่',
+        badge: 'ควบคุมน้ำหนัก',
+        meta: 'บีเกิล (สูงวัย) · อายุ 8 ปี · น้ำหนัก 12.8 กก.',
+        kcal: '620 kcal',
+        formula: 'สูตรไขมันต่ำและบำรุงข้อต่อ (250 กรัม/วัน)',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrC-ODUtYWnaYcVUnW7ONLetKwv0V8QYee4sx_VL7u4W1R20EY4nCQgn11vr1fbrV9MtvcDbYmj7LL_LX49tNxVrWv7I6qDnEsDdc5qmnJN5u1jN8VgP9Q2jgZcFlBO5XvgdSYi5r1a5y6_z4WYMlqTkzPDv4DVJHSWdfrlQ9h-0i8vG8Vy6o5EDFMBykRKTodp4UCGbC7xOPz1pTJ0UWBXi2eaH5Dp6azKWkXcNxm_tbCh_',
+        morning: 'อาหารเม็ดไขมันต่ำ 125 กรัม + กลูโคซามีน 1 เม็ด (310 kcal)',
+        evening: 'อาหารเม็ดไขมันต่ำ 125 กรัม + ถั่วแขกต้ม 25 กรัม (310 kcal)',
+        given: 310,
+        total: 620
+      }
+    };
+
+    let eveningConfirmed = false;
+
+    function selectDog(key) {
+      const d = dogs[key];
+      document.getElementById('hero-dog-img').src = d.img;
+      document.getElementById('hero-dog-name').textContent = d.name;
+      document.getElementById('hero-dog-badge').querySelector('span[data-design-text-token]').textContent = d.badge;
+      document.getElementById('hero-dog-meta').textContent = d.meta;
+      document.getElementById('hero-dog-kcal').textContent = d.kcal;
+      document.getElementById('hero-dog-formula').textContent = d.formula;
+      document.getElementById('morning-meal-desc').textContent = d.morning;
+      document.getElementById('evening-meal-desc').textContent = d.evening;
+
+      const given = eveningConfirmed ? d.total : d.given;
+      const left = d.total - given;
+      document.getElementById('kcal-ratio-label').textContent = `${given} / ${d.total} kcal`;
+      document.getElementById('kcal-given-val').textContent = given;
+      document.getElementById('kcal-left-val').textContent = left;
+      document.getElementById('kcal-progress-bar').style.width = `${Math.round((given / d.total) * 100)}%`;
+
+      ['thungthong', 'cocoa', 'brownie'].forEach(id => {
+        const el = document.getElementById('tab-' + id);
+        if (id === key) {
+          el.className = 'inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change';
+        } else {
+          el.className = 'inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change';
+        }
+      });
+    }
+
+    function confirmEveningMeal() {
+      eveningConfirmed = true;
+      const btn = document.getElementById('btn-confirm-evening');
+      btn.disabled = true;
+      btn.className = 'inline-flex items-center justify-center gap-gutter-sm bg-surface-container-highest text-on-surface-variant px-gutter-lg py-gutter-sm rounded-full font-label text-label-lg cursor-not-allowed border border-outline-variant shrink-0';
+      btn.querySelector('span[data-design-text-token]').textContent = 'บันทึกแล้ว';
+      document.getElementById('btn-undo-evening').classList.remove('hidden');
+      const badge = document.getElementById('evening-status-badge');
+      badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md';
+      badge.querySelector('span[data-design-text-token]').textContent = 'ให้แล้ว (ล็อคปุ่ม)';
+      document.getElementById('kcal-progress-bar').style.width = '100%';
+    }
+
+    function undoEveningMeal() {
+      eveningConfirmed = false;
+      const btn = document.getElementById('btn-confirm-evening');
+      btn.disabled = false;
+      btn.className = 'inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-lg py-gutter-sm rounded-full font-label text-label-lg transition-colors duration-state-change hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0';
+      btn.querySelector('span[data-design-text-token]').textContent = 'ยืนยันให้มื้อเย็น';
+      document.getElementById('btn-undo-evening').classList.add('hidden');
+      const badge = document.getElementById('evening-status-badge');
+      badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-md';
+      badge.querySelector('span[data-design-text-token]').textContent = 'รอให้อาหาร';
+      document.getElementById('kcal-progress-bar').style.width = '50%';
+    }
+  </script>
+
+
+</body></html>
